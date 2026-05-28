@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MOXBOX — Умный очиститель воздуха с живым мхом</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="index.html">MOX<span>BOX</span></a>
+  <ul class="nav-links">
+    <li><a href="#features" class="active">Особенности</a></li>
+    <li><a href="#how">Как работает</a></li>
+    <li><a href="#product">Продукт</a></li>
+    <li><a href="pages/contacts.html">Контакты</a></li>
+    <li><a href="pages/faq.html">FAQ</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="theme-toggle" onclick="toggleTheme()" aria-label="Сменить тему"></button>
+    <button class="btn-nav" onclick="openDrawer()">Купить</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div style="padding-top:72px">
+  <div style="position:relative">
+    <div class="hero-bg"></div>
+    <div class="hero">
+      <div class="hero-badge">
+        <span class="dot"></span>
+        Уже предзаказано: <strong>1,200+</strong> единиц
+      </div>
+      <h1>Живой мох.<br>Чистый <span class="accent">воздух</span></h1>
+      <p class="hero-sub">MOXBOX — умный очиститель воздуха, который использует настоящий живой мох вместо химических фильтров. Природная биофильтрация под управлением Arduino — автоматически, бесшумно, экологично.</p>
+      <div class="hero-cta">
+        <button class="btn-primary" onclick="openDrawer()">Купить сейчас</button>
+        <button class="btn-secondary" onclick="document.getElementById('how').scrollIntoView({behavior:'smooth'})">Как это работает ↓</button>
+      </div>
+      <div class="hero-trust">
+        <div class="trust-stat">
+          <div class="trust-num">4.9★</div>
+          <div class="trust-label">Рейтинг</div>
+        </div>
+        <div class="trust-div"></div>
+        <div class="trust-stat">
+          <div class="trust-num">2 400</div>
+          <div class="trust-label">Клиентов</div>
+        </div>
+        <div class="trust-div"></div>
+        <div class="trust-stat">
+          <div class="trust-num">100%</div>
+          <div class="trust-label">Натуральное</div>
+        </div>
+      </div>
+      <!-- MOXBOX 3D SVG Model -->
+      <div class="hero-visual hero-visual-3d" id="heroModel">
+        <div class="hero-visual-aura"></div>
+        <svg class="moxbox-svg" viewBox="0 0 380 420" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <!-- Acrylic glass gradient -->
+            <linearGradient id="acrylicFront" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" style="stop-color:rgba(200,220,200,0.18)"/>
+              <stop offset="40%" style="stop-color:rgba(160,200,160,0.10)"/>
+              <stop offset="100%" style="stop-color:rgba(120,160,120,0.06)"/>
+            </linearGradient>
+            <linearGradient id="acrylicTop" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" style="stop-color:rgba(220,240,220,0.22)"/>
+              <stop offset="100%" style="stop-color:rgba(180,210,180,0.10)"/>
+            </linearGradient>
+            <linearGradient id="acrylicRight" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" style="stop-color:rgba(140,180,140,0.14)"/>
+              <stop offset="100%" style="stop-color:rgba(100,140,100,0.06)"/>
+            </linearGradient>
+            <linearGradient id="baseGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" style="stop-color:#c8c8c8"/>
+              <stop offset="50%" style="stop-color:#b0b0b0"/>
+              <stop offset="100%" style="stop-color:#909090"/>
+            </linearGradient>
+            <linearGradient id="baseTop" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" style="stop-color:#d8d8d8"/>
+              <stop offset="100%" style="stop-color:#b8b8b8"/>
+            </linearGradient>
+            <linearGradient id="mossGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" style="stop-color:#6abf55"/>
+              <stop offset="60%" style="stop-color:#4a9e3a"/>
+              <stop offset="100%" style="stop-color:#2d7a25"/>
+            </linearGradient>
+            <linearGradient id="soilGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" style="stop-color:#3a2810"/>
+              <stop offset="100%" style="stop-color:#251a0a"/>
+            </linearGradient>
+            <linearGradient id="ledGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" style="stop-color:rgba(232,255,71,0)"/>
+              <stop offset="20%" style="stop-color:rgba(232,255,71,0.9)"/>
+              <stop offset="50%" style="stop-color:rgba(255,255,200,1)"/>
+              <stop offset="80%" style="stop-color:rgba(232,255,71,0.9)"/>
+              <stop offset="100%" style="stop-color:rgba(232,255,71,0)"/>
+            </linearGradient>
+            <linearGradient id="fanGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" style="stop-color:#3a3a3a"/>
+              <stop offset="100%" style="stop-color:#1a1a1a"/>
+            </linearGradient>
+            <filter id="glow">
+              <feGaussianBlur stdDeviation="4" result="blur"/>
+              <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+            <filter id="mossGlow">
+              <feGaussianBlur stdDeviation="3" result="blur"/>
+              <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+            <filter id="ledGlow">
+              <feGaussianBlur stdDeviation="5" result="blur"/>
+              <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+            <clipPath id="boxClip">
+              <rect x="68" y="58" width="210" height="250" rx="8"/>
+            </clipPath>
+            <clipPath id="rightClip">
+              <polygon points="278,58 340,88 340,308 278,308"/>
+            </clipPath>
+          </defs>
+
+          <!-- SHADOW -->
+          <ellipse cx="192" cy="390" rx="120" ry="18" fill="rgba(0,0,0,0.35)" filter="url(#glow)"/>
+
+          <!-- BASE PLATFORM - bottom aluminium base -->
+          <!-- Base right side -->
+          <polygon points="278,340 340,365 340,378 278,353" fill="#888"/>
+          <!-- Base front face -->
+          <rect x="68" y="340" width="210" height="14" rx="0" fill="url(#baseGrad)"/>
+          <!-- Base top -->
+          <polygon points="68,340 278,340 340,365 130,365" fill="url(#baseTop)"/>
+          <!-- Base highlight line -->
+          <line x1="68" y1="340" x2="278" y2="340" stroke="rgba(255,255,255,0.4)" stroke-width="1"/>
+
+          <!-- BOTTOM TECH COMPARTMENT - right side -->
+          <polygon points="278,268 340,296 340,340 278,312" fill="rgba(30,40,30,0.85)" stroke="rgba(100,160,100,0.15)" stroke-width="0.5"/>
+          <!-- BOTTOM TECH COMPARTMENT - front -->
+          <rect x="68" y="268" width="210" height="72" fill="rgba(20,28,20,0.92)" stroke="rgba(100,160,100,0.12)" stroke-width="0.5"/>
+
+          <!-- Pump/motor inside bottom - front view -->
+          <rect x="90" y="285" width="56" height="38" rx="4" fill="#1a2a1a" stroke="rgba(100,200,100,0.2)" stroke-width="1"/>
+          <rect x="94" y="289" width="48" height="30" rx="3" fill="#0f1f0f"/>
+          <circle cx="118" cy="304" r="10" fill="#2a3a2a" stroke="rgba(100,200,100,0.3)" stroke-width="1"/>
+          <circle cx="118" cy="304" r="6" fill="#1a2a1a"/>
+          <circle cx="118" cy="304" r="2" fill="#4a8a4a"/>
+          <!-- Water tube -->
+          <path d="M148,295 Q160,290 168,295 Q175,300 175,310" stroke="rgba(100,200,255,0.5)" stroke-width="2" fill="none"/>
+
+          <!-- Arduino/PCB board -->
+          <rect x="178" y="280" width="80" height="52" rx="3" fill="#0a2a4a" stroke="rgba(0,150,255,0.3)" stroke-width="1"/>
+          <rect x="182" y="284" width="72" height="44" rx="2" fill="#0d3560"/>
+          <!-- PCB traces -->
+          <line x1="185" y1="296" x2="250" y2="296" stroke="rgba(0,200,100,0.4)" stroke-width="0.8"/>
+          <line x1="185" y1="304" x2="250" y2="304" stroke="rgba(0,200,100,0.4)" stroke-width="0.8"/>
+          <line x1="185" y1="312" x2="250" y2="312" stroke="rgba(0,200,100,0.4)" stroke-width="0.8"/>
+          <!-- Small chip -->
+          <rect x="210" y="292" width="20" height="16" rx="1" fill="#1a4a8a" stroke="rgba(0,150,255,0.5)" stroke-width="0.8"/>
+          <!-- Status LED -->
+          <circle cx="248" cy="288" r="3" fill="#00ff88" filter="url(#glow)" opacity="0.9" class="mox-led-green"/>
+
+          <!-- MAIN ACRYLIC BODY - isometric 3D box -->
+          <!-- Right acrylic panel -->
+          <polygon points="278,58 340,88 340,268 278,238" fill="url(#acrylicRight)" stroke="rgba(180,220,180,0.3)" stroke-width="1"/>
+          <!-- Right panel inner depth lines -->
+          <line x1="278" y1="90" x2="340" y2="120" stroke="rgba(200,240,200,0.15)" stroke-width="0.5"/>
+          <line x1="278" y1="130" x2="340" y2="160" stroke="rgba(200,240,200,0.15)" stroke-width="0.5"/>
+
+          <!-- Front acrylic panel -->
+          <rect x="68" y="58" width="210" height="210" rx="0" fill="url(#acrylicFront)" stroke="rgba(180,220,180,0.25)" stroke-width="1"/>
+          <!-- Front panel glass reflections -->
+          <polygon points="68,58 140,58 100,268 68,268" fill="rgba(255,255,255,0.03)"/>
+          <line x1="160" y1="58" x2="150" y2="268" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+
+          <!-- SOIL layer -->
+          <rect x="70" y="195" width="206" height="28" clip-path="url(#boxClip)" fill="url(#soilGrad)"/>
+          <!-- soil texture -->
+          <rect x="72" y="197" width="202" height="4" fill="rgba(0,0,0,0.3)"/>
+          <ellipse cx="100" cy="204" rx="6" ry="2" fill="rgba(0,0,0,0.2)"/>
+          <ellipse cx="150" cy="206" rx="8" ry="2" fill="rgba(0,0,0,0.15)"/>
+          <ellipse cx="220" cy="203" rx="5" ry="2" fill="rgba(0,0,0,0.2)"/>
+
+          <!-- MOSS layer - organic bumpy texture -->
+          <rect x="70" y="138" width="206" height="58" clip-path="url(#boxClip)" fill="#2d6b20"/>
+          <!-- Moss bumps - organic texture -->
+          <g clip-path="url(#boxClip)" filter="url(#mossGlow)">
+            <ellipse cx="80" cy="152" rx="12" ry="8" fill="#5aad40"/>
+            <ellipse cx="100" cy="146" rx="10" ry="7" fill="#6abf50"/>
+            <ellipse cx="118" cy="153" rx="13" ry="9" fill="#4fa035"/>
+            <ellipse cx="138" cy="145" rx="11" ry="8" fill="#62b845"/>
+            <ellipse cx="155" cy="151" rx="12" ry="9" fill="#5aad40"/>
+            <ellipse cx="172" cy="145" rx="10" ry="7" fill="#70c855"/>
+            <ellipse cx="190" cy="152" rx="13" ry="8" fill="#4fa035"/>
+            <ellipse cx="208" cy="146" rx="11" ry="8" fill="#62b845"/>
+            <ellipse cx="225" cy="153" rx="12" ry="9" fill="#5aad40"/>
+            <ellipse cx="244" cy="147" rx="10" ry="7" fill="#6abf50"/>
+            <ellipse cx="262" cy="152" rx="9" ry="8" fill="#4fa035"/>
+            <!-- Second row -->
+            <ellipse cx="88" cy="165" rx="11" ry="7" fill="#4fa035"/>
+            <ellipse cx="108" cy="159" rx="12" ry="8" fill="#62b845"/>
+            <ellipse cx="128" cy="166" rx="10" ry="7" fill="#6abf50"/>
+            <ellipse cx="148" cy="160" rx="13" ry="8" fill="#5aad40"/>
+            <ellipse cx="165" cy="167" rx="11" ry="9" fill="#70c855"/>
+            <ellipse cx="182" cy="160" rx="12" ry="7" fill="#62b845"/>
+            <ellipse cx="200" cy="166" rx="10" ry="8" fill="#4fa035"/>
+            <ellipse cx="218" cy="159" rx="13" ry="9" fill="#5aad40"/>
+            <ellipse cx="237" cy="165" rx="11" ry="7" fill="#6abf50"/>
+            <ellipse cx="255" cy="160" rx="10" ry="8" fill="#4fa035"/>
+            <!-- Highlight sparkles on moss -->
+            <circle cx="105" cy="148" r="2" fill="rgba(180,255,120,0.6)"/>
+            <circle cx="158" cy="153" r="1.5" fill="rgba(180,255,120,0.5)"/>
+            <circle cx="210" cy="147" r="2" fill="rgba(180,255,120,0.6)"/>
+            <circle cx="250" cy="155" r="1.5" fill="rgba(180,255,120,0.4)"/>
+          </g>
+
+          <!-- HUMIDITY SENSOR probe -->
+          <line x1="186" y1="136" x2="186" y2="175" stroke="rgba(150,200,255,0.7)" stroke-width="1.5"/>
+          <rect x="182" y="128" width="8" height="10" rx="1" fill="#2a4a8a" stroke="rgba(100,180,255,0.5)" stroke-width="0.8"/>
+
+          <!-- RIGHT SIDE - moss and soil (visible through right panel) -->
+          <g clip-path="url(#rightClip)" opacity="0.6">
+            <polygon points="278,195 340,222 340,240 278,213" fill="url(#soilGrad)"/>
+            <polygon points="278,138 340,165 340,195 278,165" fill="#2d6b20"/>
+            <ellipse cx="300" cy="152" rx="8" ry="5" fill="#5aad40"/>
+            <ellipse cx="320" cy="148" rx="7" ry="5" fill="#62b845"/>
+          </g>
+
+          <!-- LEFT FAN (on front-left side) -->
+          <rect x="68" y="95" width="30" height="80" fill="rgba(20,20,20,0.9)" stroke="rgba(100,200,100,0.25)" stroke-width="1"/>
+          <!-- Fan grill lines -->
+          <line x1="68" y1="106" x2="98" y2="106" stroke="rgba(80,80,80,0.8)" stroke-width="1.5"/>
+          <line x1="68" y1="116" x2="98" y2="116" stroke="rgba(80,80,80,0.8)" stroke-width="1.5"/>
+          <line x1="68" y1="126" x2="98" y2="126" stroke="rgba(80,80,80,0.8)" stroke-width="1.5"/>
+          <line x1="68" y1="136" x2="98" y2="136" stroke="rgba(80,80,80,0.8)" stroke-width="1.5"/>
+          <line x1="68" y1="146" x2="98" y2="146" stroke="rgba(80,80,80,0.8)" stroke-width="1.5"/>
+          <line x1="68" y1="156" x2="98" y2="156" stroke="rgba(80,80,80,0.8)" stroke-width="1.5"/>
+          <line x1="68" y1="166" x2="98" y2="166" stroke="rgba(80,80,80,0.8)" stroke-width="1.5"/>
+          <!-- fan center -->
+          <circle cx="83" cy="135" r="14" fill="url(#fanGrad)" stroke="rgba(60,60,60,0.8)" stroke-width="1"/>
+          <circle cx="83" cy="135" r="9" fill="#262626"/>
+          <!-- fan blades -->
+          <g transform="translate(83,135)" class="fan-blade">
+            <path d="M0,-8 Q4,-4 3,0 Q-1,2 0,-8" fill="rgba(70,70,70,0.9)"/>
+            <path d="M8,0 Q4,4 0,3 Q-2,-1 8,0" fill="rgba(70,70,70,0.9)"/>
+            <path d="M0,8 Q-4,4 -3,0 Q1,-2 0,8" fill="rgba(70,70,70,0.9)"/>
+            <path d="M-8,0 Q-4,-4 0,-3 Q2,1 -8,0" fill="rgba(70,70,70,0.9)"/>
+          </g>
+          <circle cx="83" cy="135" r="3" fill="#3a3a3a"/>
+
+          <!-- RIGHT FAN (visible on right panel) -->
+          <g transform="translate(278,98) skewY(-20)">
+            <rect x="22" y="0" width="22" height="66" fill="rgba(20,20,20,0.9)" stroke="rgba(100,200,100,0.25)" stroke-width="0.8"/>
+            <line x1="22" y1="10" x2="44" y2="10" stroke="rgba(80,80,80,0.8)" stroke-width="1.2"/>
+            <line x1="22" y1="20" x2="44" y2="20" stroke="rgba(80,80,80,0.8)" stroke-width="1.2"/>
+            <line x1="22" y1="30" x2="44" y2="30" stroke="rgba(80,80,80,0.8)" stroke-width="1.2"/>
+            <line x1="22" y1="40" x2="44" y2="40" stroke="rgba(80,80,80,0.8)" stroke-width="1.2"/>
+            <line x1="22" y1="50" x2="44" y2="50" stroke="rgba(80,80,80,0.8)" stroke-width="1.2"/>
+            <circle cx="33" cy="33" r="11" fill="url(#fanGrad)" stroke="rgba(60,60,60,0.8)" stroke-width="0.8"/>
+            <circle cx="33" cy="33" r="7" fill="#262626"/>
+          </g>
+
+          <!-- TOP LID - aluminium frame -->
+          <!-- Top right side -->
+          <polygon points="278,38 340,68 340,88 278,58" fill="#b0b0b0" stroke="rgba(255,255,255,0.3)" stroke-width="0.5"/>
+          <!-- Top surface -->
+          <polygon points="68,38 278,38 340,68 130,68" fill="url(#acrylicTop)" stroke="rgba(200,240,200,0.3)" stroke-width="1"/>
+          <!-- Top aluminium border front -->
+          <rect x="68" y="30" width="210" height="10" rx="2" fill="#c8c8c8" stroke="rgba(255,255,255,0.4)" stroke-width="0.5"/>
+          <!-- Top aluminium border right -->
+          <polygon points="278,30 340,58 340,68 278,40" fill="#a8a8a8"/>
+
+          <!-- LED STRIP under top lid -->
+          <rect x="72" y="58" width="200" height="4" rx="2" fill="url(#ledGrad)" filter="url(#ledGlow)" class="mox-led"/>
+          <!-- LED glow on moss -->
+          <rect x="72" y="62" width="200" height="30" fill="rgba(232,255,71,0.04)" clip-path="url(#boxClip)"/>
+
+          <!-- TOP CONTROLS -->
+          <!-- Power button -->
+          <rect x="240" y="33" width="28" height="12" rx="6" fill="#1a1a1a" stroke="rgba(255,255,255,0.2)" stroke-width="0.8"/>
+          <rect x="242" y="35" width="10" height="8" rx="4" fill="#2a2a2a"/>
+          <!-- Blue LED indicator -->
+          <circle cx="258" cy="39" r="3.5" fill="#3399ff" filter="url(#glow)" class="mox-led-blue"/>
+          <circle cx="258" cy="39" r="2" fill="#66bbff"/>
+
+          <!-- Speaker grille -->
+          <g opacity="0.7">
+            <circle cx="198" cy="39" r="1.2" fill="#3a3a3a"/>
+            <circle cx="204" cy="39" r="1.2" fill="#3a3a3a"/>
+            <circle cx="210" cy="39" r="1.2" fill="#3a3a3a"/>
+            <circle cx="216" cy="39" r="1.2" fill="#3a3a3a"/>
+            <circle cx="222" cy="39" r="1.2" fill="#3a3a3a"/>
+            <circle cx="201" cy="44" r="1.2" fill="#3a3a3a"/>
+            <circle cx="207" cy="44" r="1.2" fill="#3a3a3a"/>
+            <circle cx="213" cy="44" r="1.2" fill="#3a3a3a"/>
+            <circle cx="219" cy="44" r="1.2" fill="#3a3a3a"/>
+          </g>
+
+          <!-- LOGO ENGRAVING on front panel -->
+          <text x="102" y="110" font-family="'Syne', sans-serif" font-size="13" font-weight="800" fill="rgba(255,255,255,0.15)" letter-spacing="2">MOXBOX</text>
+
+          <!-- FLOATING DATA LABELS -->
+          <!-- CO2 label -->
+          <g class="mox-float-label" style="animation-delay:0s">
+            <rect x="8" y="108" width="56" height="28" rx="6" fill="rgba(20,20,20,0.85)" stroke="rgba(100,200,100,0.3)" stroke-width="1"/>
+            <text x="36" y="121" text-anchor="middle" font-family="'DM Sans', sans-serif" font-size="8" fill="#66cc66">CO₂</text>
+            <text x="36" y="132" text-anchor="middle" font-family="'Syne', sans-serif" font-size="9" font-weight="700" fill="rgba(255,255,255,0.9)">↓ 42%</text>
+          </g>
+          <!-- O2 label -->
+          <g class="mox-float-label" style="animation-delay:0.5s">
+            <rect x="318" y="130" width="56" height="28" rx="6" fill="rgba(20,20,20,0.85)" stroke="rgba(232,255,71,0.3)" stroke-width="1"/>
+            <text x="346" y="143" text-anchor="middle" font-family="'DM Sans', sans-serif" font-size="8" fill="#e8ff47">O₂</text>
+            <text x="346" y="154" text-anchor="middle" font-family="'Syne', sans-serif" font-size="9" font-weight="700" fill="rgba(255,255,255,0.9)">↑ 38%</text>
+          </g>
+          <!-- Humidity label -->
+          <g class="mox-float-label" style="animation-delay:1s">
+            <rect x="318" y="175" width="56" height="28" rx="6" fill="rgba(20,20,20,0.85)" stroke="rgba(100,180,255,0.3)" stroke-width="1"/>
+            <text x="346" y="188" text-anchor="middle" font-family="'DM Sans', sans-serif" font-size="8" fill="#66aaff">H₂O</text>
+            <text x="346" y="199" text-anchor="middle" font-family="'Syne', sans-serif" font-size="9" font-weight="700" fill="rgba(255,255,255,0.9)">55%</text>
+          </g>
+
+          <!-- Corner frame accents - aluminium corners -->
+          <rect x="68" y="58" width="6" height="212" fill="rgba(200,220,200,0.12)"/>
+          <rect x="272" y="58" width="6" height="212" fill="rgba(200,220,200,0.08)"/>
+
+          <!-- Subtle rim light on front face bottom -->
+          <rect x="68" y="256" width="210" height="3" fill="rgba(232,255,71,0.08)"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- HOW IT WORKS -->
+<section id="how">
+  <div class="section-label">Принцип работы</div>
+  <h2 class="section-title">Три шага к <span class="muted">чистому воздуху</span></h2>
+  <div class="bento">
+    <div class="bento-card col-4" style="text-align:center;padding:40px 32px">
+      <div style="font-size:48px;margin-bottom:16px">💨</div>
+      <div style="font-family:'Syne',sans-serif;font-size:52px;font-weight:800;color:var(--accent);line-height:1;margin-bottom:8px">1</div>
+      <div class="card-title">Забор воздуха</div>
+      <div class="card-desc">Первый вентилятор всасывает воздух из помещения внутрь корпуса устройства.</div>
+    </div>
+    <div class="bento-card col-4 accent-card" style="text-align:center;padding:40px 32px">
+      <div style="font-size:48px;margin-bottom:16px">🌿</div>
+      <div style="font-family:'Syne',sans-serif;font-size:52px;font-weight:800;line-height:1;margin-bottom:8px">2</div>
+      <div class="card-title">Биофильтрация</div>
+      <div class="card-desc">Воздух проходит через слой живого мха — он задерживает пыль, поглощает CO₂ и вредные примеси, насыщая воздух O₂ и влагой.</div>
+    </div>
+    <div class="bento-card col-4" style="text-align:center;padding:40px 32px">
+      <div style="font-size:48px;margin-bottom:16px">✨</div>
+      <div style="font-family:'Syne',sans-serif;font-size:52px;font-weight:800;color:var(--accent);line-height:1;margin-bottom:8px">3</div>
+      <div class="card-title">Чистый воздух</div>
+      <div class="card-desc">Второй вентилятор возвращает очищенный и увлажнённый воздух обратно в комнату.</div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES BENTO GRID -->
+<section id="features">
+  <div class="section-label">Особенности</div>
+  <h2 class="section-title">Технологии, которые <span class="muted">говорят сами за себя</span></h2>
+
+  <div class="bento">
+    <div class="bento-card col-4 tall">
+      <div class="card-icon">🧠</div>
+      <div class="stat-big" id="stat-counter">0%</div>
+      <div class="card-title">Автономность</div>
+      <div class="card-desc">Умная система датчиков непрерывно следит за состоянием мха и параметрами воздуха — полив и освещение включаются автоматически.</div>
+      <div class="tag-list">
+        <span class="tag">Arduino</span>
+        <span class="tag">Автополив</span>
+      </div>
+    </div>
+
+    <div class="bento-card col-8 tall">
+      <div class="section-label" style="margin-bottom:8px">Интерактивно</div>
+      <div class="card-title">До и После MOXBOX</div>
+      <div class="card-desc" style="margin-bottom:0">Перетащите ползунок, чтобы увидеть разницу в качестве воздуха.</div>
+      <div class="ba-container" id="baContainer">
+        <div class="ba-before">CO₂ ↑</div>
+        <div class="ba-after" id="baAfter">O₂ ↑</div>
+        <div class="ba-handle" id="baHandle"></div>
+        <span class="ba-label before">До</span>
+        <span class="ba-label after">После</span>
+      </div>
+      <div class="card-desc" style="margin-top:16px">Живой мох поглощает углекислый газ и вредные примеси, насыщая воздух кислородом и влагой без химии.</div>
+    </div>
+
+    <div class="bento-card col-4 accent-card">
+      <div class="card-icon">🌿</div>
+      <div class="card-title">100% натуральная фильтрация</div>
+      <div class="card-desc">Никаких пластиковых фильтров и химии. Настоящее природное очищение силой живых растений.</div>
+    </div>
+
+    <div class="bento-card col-8">
+      <div class="card-icon">📊</div>
+      <div class="card-title">MOXBOX против обычных очистителей</div>
+      <div class="card-desc" style="margin-bottom:16px">Сравнение по ключевым параметрам</div>
+      <div class="perf-row"><span class="perf-label">MOXBOX</span><div class="perf-bar-wrap"><div class="perf-bar" data-w="96" style="width:0%"></div></div><span class="perf-val">96</span></div>
+      <div class="perf-row"><span class="perf-label">HEPA-фильтр</span><div class="perf-bar-wrap"><div class="perf-bar" data-w="61" style="width:0%;background:var(--bg4);border:none"></div></div><span class="perf-val" style="color:var(--text3)">61</span></div>
+      <div class="perf-row"><span class="perf-label">Угольный фильтр</span><div class="perf-bar-wrap"><div class="perf-bar" data-w="48" style="width:0%;background:var(--bg4)"></div></div><span class="perf-val" style="color:var(--text3)">48</span></div>
+      <div class="perf-row"><span class="perf-label">Ионизатор</span><div class="perf-bar-wrap"><div class="perf-bar" data-w="34" style="width:0%;background:var(--bg4)"></div></div><span class="perf-val" style="color:var(--text3)">34</span></div>
+    </div>
+
+    <div class="bento-card col-6">
+      <div class="card-icon">💡</div>
+      <div class="card-title">Экономичность</div>
+      <div class="card-desc">Потребление MOXBOX значительно ниже, чем у обычных электрических увлажнителей и очистителей. Фитолампы обеспечивают мху фотосинтез без лишних затрат.</div>
+    </div>
+    <div class="bento-card col-6">
+      <div class="card-icon">🌍</div>
+      <div class="card-title">Экологичность</div>
+      <div class="card-desc">Натуральные материалы и живые растения — устройство полностью безопасно для окружающей среды. Никаких расходников для утилизации.</div>
+    </div>
+
+    <div class="bento-card col-12">
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:24px">
+        <div>
+          <div class="card-icon">🏠</div>
+          <div class="card-title">Подходит для любых помещений</div>
+          <div class="card-desc">Дома, офисы, школы, коворкинги, медицинские учреждения и зоны ожидания.</div>
+        </div>
+        <div style="display:flex;gap:32px;flex-shrink:0;flex-wrap:wrap">
+          <div style="text-align:center"><div style="font-family:'Syne',sans-serif;font-size:36px;font-weight:800;color:var(--accent)">5</div><div style="font-size:13px;color:var(--text3)">Датчиков</div></div>
+          <div style="text-align:center"><div style="font-family:'Syne',sans-serif;font-size:36px;font-weight:800">24/7</div><div style="font-size:13px;color:var(--text3)">Автоматика</div></div>
+          <div style="text-align:center"><div style="font-family:'Syne',sans-serif;font-size:36px;font-weight:800">3<span style="font-size:20px">г</span></div><div style="font-size:13px;color:var(--text3)">Гарантия</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SENSORS SECTION -->
+<section>
+  <div class="section-label">Умные датчики</div>
+  <h2 class="section-title">Система, которая <span class="muted">заботится сама</span></h2>
+  <div class="bento">
+    <div class="bento-card col-3" style="text-align:center">
+      <div style="font-size:36px;margin-bottom:12px">🌡️</div>
+      <div class="card-title" style="font-size:15px">Температура и влажность</div>
+      <div class="card-desc" style="font-size:13px">Датчик DHT11/22 непрерывно следит за микроклиматом</div>
+    </div>
+    <div class="bento-card col-3" style="text-align:center">
+      <div style="font-size:36px;margin-bottom:12px">💧</div>
+      <div class="card-title" style="font-size:15px">Влажность почвы</div>
+      <div class="card-desc" style="font-size:13px">Контроль состояния мха — автополив при пересыхании</div>
+    </div>
+    <div class="bento-card col-3" style="text-align:center">
+      <div style="font-size:36px;margin-bottom:12px">🔆</div>
+      <div class="card-title" style="font-size:15px">Освещённость</div>
+      <div class="card-desc" style="font-size:13px">Фоторезистор управляет фитолампами и ночным режимом</div>
+    </div>
+    <div class="bento-card col-3" style="text-align:center">
+      <div style="font-size:36px;margin-bottom:12px">🫧</div>
+      <div class="card-title" style="font-size:15px">Уровень воды</div>
+      <div class="card-desc" style="font-size:13px">Индикатор сигнализирует при низком уровне резервуара</div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCT SHOWCASE -->
+<div class="product-section-wrap">
+  <section id="product" style="max-width:1200px">
+    <div class="product-grid">
+      <div class="product-visual product-visual-3d" id="productModel">
+        <div class="product-grid-lines"></div>
+        <div class="product-glow" id="productGlow" style="background:radial-gradient(circle, rgba(100,200,100,0.2) 0%, transparent 70%)"></div>
+        <svg class="moxbox-svg-product" viewBox="60 20 260 350" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="acrylicFront2" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" style="stop-color:rgba(200,220,200,0.18)"/>
+              <stop offset="100%" style="stop-color:rgba(120,160,120,0.06)"/>
+            </linearGradient>
+            <linearGradient id="acrylicRight2" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" style="stop-color:rgba(140,180,140,0.14)"/>
+              <stop offset="100%" style="stop-color:rgba(100,140,100,0.06)"/>
+            </linearGradient>
+            <linearGradient id="baseGrad2" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" style="stop-color:#c8c8c8"/>
+              <stop offset="100%" style="stop-color:#909090"/>
+            </linearGradient>
+            <linearGradient id="soilGrad2" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" style="stop-color:#3a2810"/>
+              <stop offset="100%" style="stop-color:#251a0a"/>
+            </linearGradient>
+            <linearGradient id="ledGrad2" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" style="stop-color:rgba(232,255,71,0)"/>
+              <stop offset="30%" style="stop-color:rgba(232,255,71,0.9)"/>
+              <stop offset="70%" style="stop-color:rgba(255,255,200,1)"/>
+              <stop offset="100%" style="stop-color:rgba(232,255,71,0)"/>
+            </linearGradient>
+            <filter id="glow2"><feGaussianBlur stdDeviation="4" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+            <filter id="mossGlow2"><feGaussianBlur stdDeviation="3" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+            <filter id="ledGlow2"><feGaussianBlur stdDeviation="5" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+            <clipPath id="boxClip2"><rect x="68" y="58" width="210" height="250" rx="8"/></clipPath>
+            <clipPath id="rightClip2"><polygon points="278,58 340,88 340,308 278,308"/></clipPath>
+          </defs>
+          <polygon points="278,340 340,365 340,378 278,353" fill="#888"/>
+          <rect x="68" y="340" width="210" height="14" rx="0" fill="url(#baseGrad2)"/>
+          <polygon points="68,340 278,340 340,365 130,365" fill="#c8c8c8"/>
+          <polygon points="278,268 340,296 340,340 278,312" fill="rgba(30,40,30,0.85)" stroke="rgba(100,160,100,0.15)" stroke-width="0.5"/>
+          <rect x="68" y="268" width="210" height="72" fill="rgba(20,28,20,0.92)"/>
+          <rect x="90" y="285" width="56" height="38" rx="4" fill="#1a2a1a" stroke="rgba(100,200,100,0.2)" stroke-width="1"/>
+          <circle cx="118" cy="304" r="10" fill="#2a3a2a" stroke="rgba(100,200,100,0.3)" stroke-width="1"/>
+          <circle cx="118" cy="304" r="6" fill="#1a2a1a"/>
+          <circle cx="118" cy="304" r="2" fill="#4a8a4a"/>
+          <rect x="178" y="280" width="80" height="52" rx="3" fill="#0a2a4a" stroke="rgba(0,150,255,0.3)" stroke-width="1"/>
+          <rect x="182" y="284" width="72" height="44" rx="2" fill="#0d3560"/>
+          <line x1="185" y1="296" x2="250" y2="296" stroke="rgba(0,200,100,0.4)" stroke-width="0.8"/>
+          <line x1="185" y1="304" x2="250" y2="304" stroke="rgba(0,200,100,0.4)" stroke-width="0.8"/>
+          <circle cx="248" cy="288" r="3" fill="#00ff88" filter="url(#glow2)" class="mox-led-green"/>
+          <polygon points="278,58 340,88 340,268 278,238" fill="url(#acrylicRight2)" stroke="rgba(180,220,180,0.3)" stroke-width="1"/>
+          <rect x="68" y="58" width="210" height="210" rx="0" fill="url(#acrylicFront2)" stroke="rgba(180,220,180,0.25)" stroke-width="1"/>
+          <rect x="70" y="195" width="206" height="28" clip-path="url(#boxClip2)" fill="url(#soilGrad2)"/>
+          <g clip-path="url(#boxClip2)" filter="url(#mossGlow2)">
+            <rect x="70" y="138" width="206" height="58" fill="#2d6b20"/>
+            <ellipse cx="80" cy="152" rx="12" ry="8" fill="#5aad40"/>
+            <ellipse cx="100" cy="146" rx="10" ry="7" fill="#6abf50"/>
+            <ellipse cx="118" cy="153" rx="13" ry="9" fill="#4fa035"/>
+            <ellipse cx="138" cy="145" rx="11" ry="8" fill="#62b845"/>
+            <ellipse cx="155" cy="151" rx="12" ry="9" fill="#5aad40"/>
+            <ellipse cx="172" cy="145" rx="10" ry="7" fill="#70c855"/>
+            <ellipse cx="190" cy="152" rx="13" ry="8" fill="#4fa035"/>
+            <ellipse cx="208" cy="146" rx="11" ry="8" fill="#62b845"/>
+            <ellipse cx="225" cy="153" rx="12" ry="9" fill="#5aad40"/>
+            <ellipse cx="244" cy="147" rx="10" ry="7" fill="#6abf50"/>
+            <ellipse cx="262" cy="152" rx="9" ry="8" fill="#4fa035"/>
+            <ellipse cx="88" cy="165" rx="11" ry="7" fill="#4fa035"/>
+            <ellipse cx="128" cy="166" rx="10" ry="7" fill="#6abf50"/>
+            <ellipse cx="165" cy="167" rx="11" ry="9" fill="#70c855"/>
+            <ellipse cx="200" cy="166" rx="10" ry="8" fill="#4fa035"/>
+            <ellipse cx="237" cy="165" rx="11" ry="7" fill="#6abf50"/>
+          </g>
+          <g clip-path="url(#rightClip2)" opacity="0.6">
+            <polygon points="278,195 340,222 340,240 278,213" fill="url(#soilGrad2)"/>
+            <polygon points="278,138 340,165 340,195 278,165" fill="#2d6b20"/>
+            <ellipse cx="300" cy="152" rx="8" ry="5" fill="#5aad40"/>
+          </g>
+          <rect x="68" y="95" width="30" height="80" fill="rgba(20,20,20,0.9)" stroke="rgba(100,200,100,0.25)" stroke-width="1"/>
+          <line x1="68" y1="106" x2="98" y2="106" stroke="rgba(80,80,80,0.8)" stroke-width="1.5"/>
+          <line x1="68" y1="118" x2="98" y2="118" stroke="rgba(80,80,80,0.8)" stroke-width="1.5"/>
+          <line x1="68" y1="130" x2="98" y2="130" stroke="rgba(80,80,80,0.8)" stroke-width="1.5"/>
+          <line x1="68" y1="142" x2="98" y2="142" stroke="rgba(80,80,80,0.8)" stroke-width="1.5"/>
+          <line x1="68" y1="154" x2="98" y2="154" stroke="rgba(80,80,80,0.8)" stroke-width="1.5"/>
+          <line x1="68" y1="166" x2="98" y2="166" stroke="rgba(80,80,80,0.8)" stroke-width="1.5"/>
+          <circle cx="83" cy="135" r="14" fill="url(#fanGrad)" stroke="rgba(60,60,60,0.8)" stroke-width="1"/>
+          <circle cx="83" cy="135" r="9" fill="#262626"/>
+          <circle cx="83" cy="135" r="3" fill="#3a3a3a"/>
+          <polygon points="278,38 340,68 340,88 278,58" fill="#b0b0b0"/>
+          <polygon points="68,38 278,38 340,68 130,68" fill="rgba(220,240,220,0.18)" stroke="rgba(200,240,200,0.3)" stroke-width="1"/>
+          <rect x="68" y="30" width="210" height="10" rx="2" fill="#c8c8c8"/>
+          <polygon points="278,30 340,58 340,68 278,40" fill="#a8a8a8"/>
+          <rect x="72" y="58" width="200" height="4" rx="2" fill="url(#ledGrad2)" filter="url(#ledGlow2)" class="mox-led"/>
+          <rect x="240" y="33" width="28" height="12" rx="6" fill="#1a1a1a"/>
+          <circle cx="258" cy="39" r="3.5" fill="#3399ff" filter="url(#glow2)" class="mox-led-blue"/>
+          <text x="102" y="110" font-family="'Syne', sans-serif" font-size="13" font-weight="800" fill="rgba(255,255,255,0.15)" letter-spacing="2">MOXBOX</text>
+          <rect x="68" y="58" width="6" height="212" fill="rgba(200,220,200,0.12)"/>
+        </svg>
+      </div>
+      <div class="product-info">
+        <div class="kicker">Конфигуратор</div>
+        <h2>Настройте под себя</h2>
+        <p>Выберите цвет корпуса, комплектацию и версию. MOXBOX адаптируется под ваше пространство — будь то спальня, офис или медицинский кабинет.</p>
+
+        <div class="config-section">
+          <div class="config-label">Цвет корпуса</div>
+          <div class="color-swatches">
+            <div class="swatch active" style="background:#e8ff47" onclick="selectColor(this,'rgba(232,255,71,0.2)')"></div>
+            <div class="swatch" style="background:#47c8ff" onclick="selectColor(this,'rgba(71,200,255,0.2)')"></div>
+            <div class="swatch" style="background:#6abf69" onclick="selectColor(this,'rgba(106,191,105,0.25)')"></div>
+            <div class="swatch" style="background:#c4c4c4" onclick="selectColor(this,'rgba(196,196,196,0.15)')"></div>
+            <div class="swatch" style="background:#1a1a1a;border:1px solid #444" onclick="selectColor(this,'rgba(255,255,255,0.05)')"></div>
+          </div>
+        </div>
+
+        <div class="config-section">
+          <div class="config-label">Комплектация</div>
+          <div class="variant-btns">
+            <button class="variant-btn active" onclick="selectVariant(this,'49 900 ₽','69 000 ₽')">Стандарт</button>
+            <button class="variant-btn" onclick="selectVariant(this,'79 900 ₽','99 000 ₽')">Про</button>
+            <button class="variant-btn" onclick="selectVariant(this,'119 900 ₽','149 000 ₽')">Макс</button>
+          </div>
+        </div>
+
+        <div class="price-block">
+          <span class="price-old" id="priceOld">69 000 ₽</span>
+          <span class="price-new" id="priceNew">49 900 ₽</span>
+          <span class="price-badge">−28%</span>
+        </div>
+
+        <button class="btn-checkout" onclick="openDrawer()">
+          🛒 Оформить заказ
+        </button>
+        <div class="checkout-note">
+          <span>🔒 Безопасная оплата</span>
+          <span>·</span>
+          <span>📦 Доставка 1–3 дня</span>
+          <span>·</span>
+          <span>↩ Возврат 30 дней</span>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">MOX<span>BOX</span></div>
+  <div class="footer-links">
+    <a href="#">Политика конфиденциальности</a>
+    <a href="#">Условия использования</a>
+    <a href="#">Оферта</a>
+    <a href="#">Реквизиты</a>
+  </div>
+  <div class="footer-copy">© 2025 MOXBOX. Все права защищены.</div>
+</footer>
+
+<!-- DRAWER -->
+<div class="drawer-overlay" id="drawerOverlay" onclick="closeDrawer()"></div>
+<div class="drawer" id="drawer">
+  <div class="drawer-header">
+    <h3>Оформление заказа</h3>
+    <div class="drawer-close" onclick="closeDrawer()">✕</div>
+  </div>
+  <div class="drawer-body">
+    <div class="step-indicator">
+      <div class="step-dot active" id="sd1"></div>
+      <div class="step-dot" id="sd2"></div>
+      <div class="step-dot" id="sd3"></div>
+    </div>
+    <!-- Step 1 -->
+    <div class="drawer-step active" id="dstep1">
+      <div class="drawer-summary">
+        <div class="row"><span>MOXBOX — Стандарт</span><span style="color:var(--text3);font-size:13px">×1</span></div>
+        <div class="row"><span>Цвет</span><span>Лимонный</span></div>
+        <div class="row"><span>Доставка</span><span>Бесплатно</span></div>
+        <div class="row total"><span>Итого</span><span style="font-family:'Syne',sans-serif;font-size:22px;font-weight:800">49 900 ₽</span></div>
+      </div>
+      <div class="form-group" style="margin-top:20px">
+        <label class="form-label">Имя</label>
+        <input class="form-input" type="text" placeholder="Иван Иванов">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Email</label>
+        <input class="form-input" type="email" placeholder="ivan@example.com">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Телефон</label>
+        <input class="form-input" type="tel" placeholder="+7 (___) ___-__-__">
+      </div>
+    </div>
+    <!-- Step 2 -->
+    <div class="drawer-step" id="dstep2">
+      <div class="form-group">
+        <label class="form-label">Адрес доставки</label>
+        <input class="form-input" type="text" placeholder="Город, улица, дом, квартира">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Индекс</label>
+        <input class="form-input" type="text" placeholder="123456">
+      </div>
+      <div class="config-label" style="margin-top:20px;margin-bottom:12px">Способ доставки</div>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <label style="display:flex;align-items:center;gap:12px;padding:14px;border-radius:var(--radius-xs);background:var(--surface);border:1px solid var(--border2);cursor:pointer">
+          <input type="radio" name="delivery" checked> <span style="flex:1">Курьер (1–2 дня)</span> <span style="color:var(--accent)">Бесплатно</span>
+        </label>
+        <label style="display:flex;align-items:center;gap:12px;padding:14px;border-radius:var(--radius-xs);background:var(--surface);border:1px solid var(--border);cursor:pointer">
+          <input type="radio" name="delivery"> <span style="flex:1">Пункт выдачи</span> <span style="color:var(--text2)">Бесплатно</span>
+        </label>
+        <label style="display:flex;align-items:center;gap:12px;padding:14px;border-radius:var(--radius-xs);background:var(--surface);border:1px solid var(--border);cursor:pointer">
+          <input type="radio" name="delivery"> <span style="flex:1">Почта России</span> <span style="color:var(--text2)">390 ₽</span>
+        </label>
+      </div>
+    </div>
+    <!-- Step 3 -->
+    <div class="drawer-step" id="dstep3">
+      <div style="text-align:center;padding:20px 0">
+        <div class="success-icon">✅</div>
+        <div style="font-family:'Syne',sans-serif;font-size:24px;font-weight:700;margin-bottom:12px">Заказ оформлен!</div>
+        <div style="font-size:15px;color:var(--text2);line-height:1.7">
+          Мы отправили подтверждение на вашу почту.<br>Номер заказа: <strong>#MXB-2025-0847</strong>
+        </div>
+        <div style="margin-top:28px;padding:16px;border-radius:var(--radius-sm);background:var(--surface);border:1px solid var(--border);text-align:left">
+          <div style="font-size:13px;color:var(--text3);margin-bottom:8px">Ожидаемая дата доставки</div>
+          <div style="font-family:'Syne',sans-serif;font-size:20px;font-weight:700">15–17 января 2026</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="drawer-footer">
+    <button class="btn-primary" id="drawerNextBtn" style="width:100%;padding:16px;font-size:15px" onclick="drawerNext()">Продолжить →</button>
+    <div style="text-align:center;margin-top:12px;font-size:13px;color:var(--text3)">🔒 SSL-шифрование · Безопасный платёж</div>
+  </div>
+</div>
+
+<script src="js/app.js"></script>
+</body>
+</html>
